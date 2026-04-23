@@ -7,19 +7,20 @@ export default function Home() {
 
   const lenis = useLenis();
 
-  const scrollToForm = (
-      e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>
-  ) => {
-    e.preventDefault();
+    const scrollToForm = (
+        e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>
+    ) => {
+        e.preventDefault();
 
-    if (!formRef.current) return;
+        if (!formRef.current) return;
 
-    if (lenis) {
-      lenis.scrollTo(formRef.current, { offset: -80 });
-    } else {
-      formRef.current.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+        if (lenis) {
+            lenis.scrollTo(formRef.current, { offset: -80 });
+        } else {
+            formRef.current.scrollIntoView({ behavior: "smooth" });
+        }
+    };
+
   const formRef = useRef(null);
 
   const [isDiameterEnabled, setIsDiameterEnabled] = useState(false);
@@ -40,10 +41,10 @@ export default function Home() {
   });
 
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFilters(prev => ({ ...prev, [name]: value }));
-  };
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+        const { name, value } = e.target;
+        setFilters(prev => ({ ...prev, [name]: value }));
+    };
 
 
 
