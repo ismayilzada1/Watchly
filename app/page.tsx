@@ -21,7 +21,7 @@ export default function Home() {
         }
     };
 
-  const formRef = useRef(null);
+    const formRef = useRef<HTMLFormElement>(null);
 
   const [isDiameterEnabled, setIsDiameterEnabled] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -48,7 +48,7 @@ export default function Home() {
 
 
 
-  const handleGenerate = async (e) => {
+  const handleGenerate = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     setActiveTab(0);
