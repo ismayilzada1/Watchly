@@ -1,5 +1,5 @@
 "use client"
-import React, {useEffect, useRef, useState } from 'react';
+import React, {MouseEvent , useRef, useState } from 'react';
 import {ChevronDown, Sparkles, Watch, Crosshair, ArrowRight, XCircle} from 'lucide-react';
 import Link from "next/link";
 import { useLenis } from 'lenis/react';
@@ -7,13 +7,19 @@ export default function Home() {
 
   const lenis = useLenis();
 
-  const scrollToForm = (e) => {
+  const scrollToForm = (
+      e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>
+  ) => {
     e.preventDefault();
-    if (lenis && formRef.current) {
-      lenis.scrollTo(formRef.current, { offset: 80 });
+
+    if (!formRef.current) return;
+
+    if (lenis) {
+      lenis.scrollTo(formRef.current, { offset: -80 });
+    } else {
+      formRef.current.scrollIntoView({ behavior: "smooth" });
     }
   };
-
   const formRef = useRef(null);
 
   const [isDiameterEnabled, setIsDiameterEnabled] = useState(false);
@@ -171,7 +177,6 @@ export default function Home() {
               </div>
             </div>
         )}
-
 
         {showModal && resultData?.recommendations && (
             <div className="fixed inset-0 z-[120] bg-black/95 backdrop-blur-2xl flex items-center justify-center p-4 md:p-8">

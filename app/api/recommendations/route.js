@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 
 const genAI = new GoogleGenerativeAI(process.env.NEXT_PUBLIC_GEMINI_API_KEY);
 
+
 async function getWatchImage(query) {
     try {
         const response = await fetch("https://google.serper.dev/images", {
