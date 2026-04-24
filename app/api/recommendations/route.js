@@ -3,9 +3,11 @@ import { NextResponse } from 'next/server';
 
 const genAI = new GoogleGenerativeAI(process.env.NEXT_PUBLIC_GEMINI_API_KEY);
 
+export const runtime = 'edge';
 
 async function getWatchImage(query) {
-    const blockedDomains = ['pinterest.com', 'instagram.com', 'facebook.com', 'chrono24.com','luxurywatchesusa.com',];
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 4000); // 4 second limit per image
 
     try {
         const response = await fetch("https://google.serper.dev/images", {
@@ -14,31 +16,15 @@ async function getWatchImage(query) {
                 "X-API-KEY": process.env.NEXT_PUBLIC_SERPER_KEY,
                 "Content-Type": "application/json",
             },
-            body: JSON.stringify({
-                q: `${query} luxury watch official photo`,
-                num: 3,
-                engine: "google_images"
-            }),
+            body: JSON.stringify({ q: `${query} watch`, num: 5 }),
+            signal: controller.signal // Apply the timeout
         });
 
+        clearTimeout(timeoutId);
         const data = await response.json();
-
-        const validImage = data.images?.find(img => {
-            const isBlocked = blockedDomains.some(domain => img.imageUrl.includes(domain));
-            const isLikelyImage = /\.(jpg|jpeg|png|webp)/i.test(img.imageUrl);
-            return !isBlocked && isLikelyImage;
-        });
-
-        if (validImage) {
-            console.log("validImage returned");
-            return validImage.imageUrl;
-        }
-
-        return `https://source.unsplash.com/featured/?watch,${encodeURIComponent(query)}`;
-
+        return data.images?.[0]?.imageUrl || "https://images.unsplash.com/...";
     } catch (error) {
-        console.error("Image Fetch Error:", error);
-        return "https://images.unsplash.com/photo-1547996160-81dfa63595dd?q=80&w=1000";
+        return "https://images.unsplash.com/...";
     }
 }
 
