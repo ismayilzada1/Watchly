@@ -100,6 +100,8 @@ export default function Home() {
         }
     };
 
+
+
     return (
         <>
             {errorType && (
@@ -191,12 +193,19 @@ export default function Home() {
                         <div className="flex-1 flex flex-col lg:flex-row overflow-hidden min-h-0">
                             <div className="relative w-full lg:w-3/5 h-[250px] sm:h-[350px] lg:h-full flex-shrink-0 bg-zinc-900/50 overflow-hidden border-b lg:border-b-0 lg:border-r border-white/5">
                                 <div className="absolute inset-0 bg-gradient-to-tr from-black/60 to-transparent z-10" />
+
                                 <img
                                     key={activeTab}
+                                    referrerPolicy="no-referrer"
                                     src={resultData.recommendations[activeTab].imageUrl}
                                     className="w-full h-full object-cover animate-in fade-in zoom-in duration-1000"
-                                    alt="Active Selection"
+                                    alt="Watch"
+                                    onError={(e) => {
+                                        e.currentTarget.src = "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=1000";
+                                    }}
                                 />
+
+
                                 <div className="absolute bottom-4 left-4 lg:bottom-8 lg:left-8 z-20">
                                     <span className="text-amber-500 text-4xl lg:text-6xl font-black opacity-20 block -mb-2 lg:-mb-4">0{activeTab + 1}</span>
                                     <span className="text-white/20 text-[8px] lg:text-[10px] font-bold uppercase tracking-[0.5em]">Selected Reference</span>
@@ -231,6 +240,16 @@ export default function Home() {
                                         </div>
                                     </div>
                                 </div>
+                                <div className="flex gap-6 mt-4">
+                                    <div>
+                                        <p className="text-zinc-500 text-[8px] uppercase tracking-widest font-bold">Retail Price</p>
+                                        <p className="text-white font-serif italic">{resultData.recommendations[activeTab].retail_price}</p>
+                                    </div>
+                                    <div>
+                                        <p className="text-amber-500 text-[8px] uppercase tracking-widest font-bold">Est. Market Value</p>
+                                        <p className="text-white font-serif italic">{resultData.recommendations[activeTab].market_price}</p>
+                                    </div>
+                                </div>
                                 <div className="flex-shrink-0 pt-4 border-t border-white/5">
                                     <p className="text-zinc-600 text-[8px] uppercase tracking-[0.3em] mb-3 font-bold">Alternative Perspectives</p>
                                     <div className="flex gap-3 md:gap-4 overflow-x-auto pb-2 no-scrollbar">
@@ -238,10 +257,19 @@ export default function Home() {
                                             <button
                                                 key={idx}
                                                 onClick={() => setActiveTab(idx)}
-                                                className={`group cursor-pointer relative w-12 h-12 md:w-16 md:h-16 lg:w-20 lg:h-20 border transition-all duration-500 overflow-hidden shrink-0 ${activeTab === idx ? 'border-amber-500 scale-105 z-10' : 'border-white/10 opacity-40 hover:opacity-100'
+                                                className={`group cursor-pointer relative w-12 h-12 md:w-16 md:h-16 lg:w-20 lg:h-20 border transition-all duration-500 overflow-hidden shrink-0 ${
+                                                    activeTab === idx ? 'border-amber-500 scale-105 z-10' : 'border-white/10 opacity-40 hover:opacity-100'
                                                 }`}
                                             >
-                                                <img src={watch.imageUrl} className="w-full h-full object-cover" alt="Thumb" />
+                                                <img
+                                                    src={watch.imageUrl}
+                                                    alt={watch.model}
+                                                    referrerPolicy="no-referrer"
+                                                    className="w-full h-full object-cover"
+                                                    onError={(e) => {
+                                                        (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=1000";
+                                                    }}
+                                                />
                                                 {activeTab === idx && (
                                                     <div className="absolute inset-0 border-2 border-amber-500/50 pointer-events-none" />
                                                 )}
